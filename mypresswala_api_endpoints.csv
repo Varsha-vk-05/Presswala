@@ -1,0 +1,10 @@
+method,endpoint,description,body,response,params
+POST,/api/auth/login,User login with email/phone and password,"{'email': 'string', 'password': 'string'}","{'token': 'string', 'user': 'object', 'expires': 'timestamp'}",
+POST,/api/auth/register,New user registration,"{'email': 'string', 'phone': 'string', 'password': 'string', 'full_name': 'string', 'role': 'string'}","{'user': 'object', 'message': 'string'}",
+POST,/api/orders,Create new ironing service order,"{'apartment_id': 'uuid', 'service_type': 'string', 'pickup_datetime': 'timestamp', 'items': 'array', 'special_instructions': 'string'}","{'order': 'object', 'order_number': 'string'}",
+GET,/api/orders/{order_id},Get order details and status,,"{'order': 'object', 'status_history': 'array', 'items': 'array'}",
+PUT,/api/orders/{order_id}/status,Update order status (vendor/admin only),"{'status': 'string', 'notes': 'string', 'photo_url': 'string'}","{'order': 'object', 'message': 'string'}",
+GET,/api/vendor/orders,Get vendor's assigned orders with filters,,"{'orders': 'array', 'total': 'number'}","{'status': 'string', 'date': 'date', 'service_type': 'string'}"
+GET,/api/vendor/dashboard,Vendor dashboard analytics,,"{'today_orders': 'number', 'pending_pickups': 'number', 'earnings': 'object', 'rating': 'number'}",
+GET,/api/admin/analytics,Platform analytics and metrics,,"{'revenue': 'object', 'orders': 'object', 'vendors': 'object', 'customers': 'object'}",
+POST,/api/admin/vendors,Add new vendor to platform,"{'user_id': 'uuid', 'business_name': 'string', 'service_areas': 'array', 'commission_rate': 'number'}","{'vendor': 'object', 'message': 'string'}",

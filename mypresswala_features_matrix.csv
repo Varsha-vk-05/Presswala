@@ -1,0 +1,22 @@
+Role,Feature,Description,Priority
+Super Admin,Apartment Management,"Add/edit apartment complexes, towers, floors",High
+Super Admin,Vendor Management,"Onboard vendors, set commission rates, performance tracking",High
+Super Admin,Analytics Dashboard,"Revenue tracking, vendor performance, customer analytics",High
+Super Admin,Commission Settings,"Configure platform fees, express delivery rates",High
+Super Admin,Dispute Resolution,"Handle complaints, refunds, quality issues",Medium
+Vendor,Order Queue Management,"View pending pickups by time, location, priority",High
+Vendor,Route Optimization,Optimize pickup/delivery routes by tower/floor,High
+Vendor,Inventory Tracking,Track clothes through ironing process stages,High
+Vendor,Status Updates,Update order status with timestamps and photos,High
+Vendor,Earnings Dashboard,"Track daily/monthly earnings, commission deductions",Medium
+Vendor,Customer Communication,"Send updates, handle special requests",Medium
+Customer,Easy Booking,Schedule pickup with preferred time slots,High
+Customer,Item Details,"Specify garment types, count, special instructions",High
+Customer,Real-time Tracking,Track order status with push notifications,High
+Customer,Payment Gateway,"Multiple payment options, automated billing",High
+Customer,Order History,"View past orders, reorder functionality",Medium
+Customer,Rate & Review,"Rate service quality, provide feedback",Medium
+Delivery,Mobile Scanning,Scan garments during pickup/delivery,High
+Delivery,GPS Tracking,Real-time location sharing with customers,High
+Delivery,Digital Signatures,Capture delivery confirmations,Medium
+Delivery,Photo Documentation,Take photos of items during pickup/delivery,Medium

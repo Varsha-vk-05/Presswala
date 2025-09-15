@@ -1,0 +1,11 @@
+Category,Feature,Description,Priority,Reason
+Customer Experience,Fabric Care Instructions,"Allow customers to specify special fabric care needs (delicate, starch level, etc.)",High,Different fabrics require different ironing techniques
+Customer Experience,Damage Documentation,Photo documentation of garment condition before and after service,High,Prevent disputes and ensure accountability
+Operations,Capacity Management,Vendor capacity tracking to prevent overloading,High,Ensure timely delivery and quality service
+Operations,Emergency/Rush Orders,Same-day or 4-hour rush service with premium pricing,Medium,Capture urgent customer needs
+Business Intelligence,Predictive Analytics,"Predict demand patterns, optimal staffing, inventory needs",Medium,Optimize operations and reduce costs
+Customer Retention,Loyalty Program,Points-based rewards system for frequent customers,Medium,Increase customer retention and lifetime value
+Quality Control,Quality Scoring System,Rate each vendor's work quality and track improvements,High,Maintain service standards and customer satisfaction
+Communication,Multi-language Support,Support local languages for better customer experience,Medium,Serve diverse apartment complex residents
+Financial,Dynamic Pricing,"Adjust pricing based on demand, time of day, vendor capacity",Medium,Maximize revenue and balance demand
+Operations,Bulk Order Management,"Handle large orders from single customers (family events, etc.)",Medium,Capture high-value orders efficiently

@@ -1,0 +1,68 @@
+table,table_description,column,data_type,constraints,description
+users,Core user management table,id,UUID,PRIMARY KEY,Unique user identifier
+users,Core user management table,email,VARCHAR(255),"UNIQUE, NOT NULL",User email address
+users,Core user management table,phone,VARCHAR(15),"UNIQUE, NOT NULL",User phone number
+users,Core user management table,password_hash,VARCHAR(255),NOT NULL,Encrypted password
+users,Core user management table,role,ENUM,"('customer', 'vendor', 'admin', 'delivery')",User role type
+users,Core user management table,full_name,VARCHAR(255),NOT NULL,User full name
+users,Core user management table,status,ENUM,"('active', 'inactive', 'suspended')",Account status
+users,Core user management table,created_at,TIMESTAMP,DEFAULT NOW(),Account creation time
+users,Core user management table,updated_at,TIMESTAMP,DEFAULT NOW(),Last update time
+apartments,Apartment complex and unit information,id,UUID,PRIMARY KEY,Unique apartment identifier
+apartments,Apartment complex and unit information,complex_name,VARCHAR(255),NOT NULL,Apartment complex name
+apartments,Apartment complex and unit information,tower,VARCHAR(10),NOT NULL,Tower/Building identifier
+apartments,Apartment complex and unit information,floor,INTEGER,NOT NULL,Floor number
+apartments,Apartment complex and unit information,flat_number,VARCHAR(20),NOT NULL,Flat/Unit number
+apartments,Apartment complex and unit information,full_address,TEXT,,Complete address
+apartments,Apartment complex and unit information,resident_id,UUID,FOREIGN KEY (users.id),Primary resident
+apartments,Apartment complex and unit information,created_at,TIMESTAMP,DEFAULT NOW(),Record creation time
+vendors,Vendor/service provider information,id,UUID,PRIMARY KEY,Unique vendor identifier
+vendors,Vendor/service provider information,user_id,UUID,FOREIGN KEY (users.id),Associated user account
+vendors,Vendor/service provider information,business_name,VARCHAR(255),NOT NULL,Vendor business name
+vendors,Vendor/service provider information,license_number,VARCHAR(100),,Business license number
+vendors,Vendor/service provider information,service_areas,JSON,,Areas they service (towers/floors)
+vendors,Vendor/service provider information,capacity_per_day,INTEGER,DEFAULT 50,Max orders per day
+vendors,Vendor/service provider information,rating,"DECIMAL(3,2)",DEFAULT 0.00,Average rating
+vendors,Vendor/service provider information,commission_rate,"DECIMAL(5,2)",DEFAULT 12.00,Commission percentage
+vendors,Vendor/service provider information,status,ENUM,"('active', 'inactive', 'suspended')",Vendor status
+vendors,Vendor/service provider information,created_at,TIMESTAMP,DEFAULT NOW(),Registration time
+orders,Main order tracking table,id,UUID,PRIMARY KEY,Unique order identifier
+orders,Main order tracking table,order_number,VARCHAR(20),"UNIQUE, NOT NULL",Human-readable order number
+orders,Main order tracking table,customer_id,UUID,FOREIGN KEY (users.id),Customer placing order
+orders,Main order tracking table,vendor_id,UUID,FOREIGN KEY (vendors.id),Assigned vendor
+orders,Main order tracking table,apartment_id,UUID,FOREIGN KEY (apartments.id),Pickup/delivery address
+orders,Main order tracking table,service_type,ENUM,"('standard', 'express', 'rush')",Service level
+orders,Main order tracking table,status,ENUM,"('placed', 'scheduled', 'picked_up', 'received', 'processing', 'quality_check', 'out_for_delivery', 'delivered', 'completed')",Current order status
+orders,Main order tracking table,pickup_datetime,TIMESTAMP,,Scheduled pickup time
+orders,Main order tracking table,delivery_datetime,TIMESTAMP,,Scheduled delivery time
+orders,Main order tracking table,special_instructions,TEXT,,Customer instructions
+orders,Main order tracking table,total_items,INTEGER,DEFAULT 0,Total garment count
+orders,Main order tracking table,subtotal,"DECIMAL(10,2)",DEFAULT 0.00,Order subtotal
+orders,Main order tracking table,platform_commission,"DECIMAL(10,2)",DEFAULT 0.00,Platform commission amount
+orders,Main order tracking table,total_amount,"DECIMAL(10,2)",DEFAULT 0.00,Total payable amount
+orders,Main order tracking table,created_at,TIMESTAMP,DEFAULT NOW(),Order creation time
+orders,Main order tracking table,updated_at,TIMESTAMP,DEFAULT NOW(),Last status update
+order_items,Individual garments in each order,id,UUID,PRIMARY KEY,Unique item identifier
+order_items,Individual garments in each order,order_id,UUID,FOREIGN KEY (orders.id),Associated order
+order_items,Individual garments in each order,garment_type,VARCHAR(100),NOT NULL,Type of garment
+order_items,Individual garments in each order,quantity,INTEGER,DEFAULT 1,Number of items
+order_items,Individual garments in each order,unit_price,"DECIMAL(8,2)",NOT NULL,Price per item
+order_items,Individual garments in each order,total_price,"DECIMAL(10,2)",NOT NULL,Total for this item type
+order_items,Individual garments in each order,special_care,TEXT,,Special handling instructions
+order_items,Individual garments in each order,fabric_type,VARCHAR(100),,Fabric material
+order_items,Individual garments in each order,color,VARCHAR(50),,Garment color
+order_status_history,Status change tracking,id,UUID,PRIMARY KEY,Unique history record
+order_status_history,Status change tracking,order_id,UUID,FOREIGN KEY (orders.id),Associated order
+order_status_history,Status change tracking,status,VARCHAR(50),NOT NULL,Status value
+order_status_history,Status change tracking,changed_by,UUID,FOREIGN KEY (users.id),User who made change
+order_status_history,Status change tracking,notes,TEXT,,Additional notes
+order_status_history,Status change tracking,photo_url,VARCHAR(500),,Status photo if any
+order_status_history,Status change tracking,created_at,TIMESTAMP,DEFAULT NOW(),Status change time
+payments,Payment transaction records,id,UUID,PRIMARY KEY,Unique payment identifier
+payments,Payment transaction records,order_id,UUID,FOREIGN KEY (orders.id),Associated order
+payments,Payment transaction records,payment_method,ENUM,"('card', 'upi', 'wallet', 'cash')",Payment method used
+payments,Payment transaction records,amount,"DECIMAL(10,2)",NOT NULL,Payment amount
+payments,Payment transaction records,transaction_id,VARCHAR(100),,Gateway transaction ID
+payments,Payment transaction records,status,ENUM,"('pending', 'completed', 'failed', 'refunded')",Payment status
+payments,Payment transaction records,created_at,TIMESTAMP,DEFAULT NOW(),Payment initiation time
+payments,Payment transaction records,completed_at,TIMESTAMP,,Payment completion time
